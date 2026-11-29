@@ -115,7 +115,7 @@ keymap("n", "<leader>fl", action("workbench.action.gotoLine"), opts)
 keymap("n", "<leader>fn", action("workbench.action.files.newUntitledFile"), opts) -- scratch/new
 keymap("n", "<leader>fa", action("workbench.action.showCommands"), opts)
 keymap("n", "<leader>/", action("actions.find"), opts)
-keymap("n", "<leader>fm", action("editor.action.formatDocument"), opts)
+keymap("n", "<leader>f", action("editor.action.formatDocument"), opts)
 
 -- Git
 keymap("n", "<leader>gc", action("git.commitAll"), opts)

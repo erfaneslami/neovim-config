@@ -120,7 +120,7 @@ keymap("n", "<leader>fc", ":Telescope lsp_workspace_symbols<CR>", opts)
 keymap("n", "<leader>fl", ":Telescope jumplist<CR>", opts)
 keymap("n", "<leader>fn", ":enew<CR>", opts)
 keymap("n", "<leader>/", ":Telescope current_buffer_fuzzy_find<CR>", opts)
-keymap("n", "<leader>fm", function()
+keymap("n", "<leader>f", function()
   vim.lsp.buf.format({ async = true })
 end, opts)
 
