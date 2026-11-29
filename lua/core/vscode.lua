@@ -48,11 +48,18 @@ keymap("n", "<leader>ef", action("editor.action.marker.next"), opts)
 keymap("n", "<leader>ed", action("editor.action.showHover"), opts)
 keymap("n", "<leader>ca", action("editor.action.quickFix"), opts)
 
--- Comments
+-- Comments (IDE action mirrors IdeaVim CommentByLineComment)
 keymap({ "n", "v" }, "<leader>c", action("editor.action.commentLine"), opts)
 
--- Jump (easymotion-like: symbol picker in the IDE)
-keymap("n", "<leader>j", action("workbench.action.gotoSymbol"), opts)
+-- Jump (flash = easymotion/sneak; fallback to IDE symbol picker)
+keymap({ "n", "x", "o" }, "<leader>j", function()
+  local ok, flash = pcall(require, "flash")
+  if ok then
+    flash.jump()
+  else
+    vscode.action("workbench.action.gotoSymbol")
+  end
+end, opts)
 
 -- File explorer (NERDTree equivalents)
 keymap("n", "<leader>x", action("workbench.action.toggleSidebarVisibility"), opts)

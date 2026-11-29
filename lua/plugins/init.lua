@@ -377,6 +377,7 @@ require("lazy").setup({
   {
     "mg979/vim-visual-multi",
     branch = "master",
+    cond = not_vscode, -- conflicts with vscode-neovim; use IDE multi-cursor instead
     event = { "BufReadPost", "BufNewFile" },
   },
   {

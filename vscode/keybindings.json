@@ -1,0 +1,130 @@
+[
+  // =========================================================================
+  // Rider-style Ctrl+j / Ctrl+k in menus, lists, Quick Open, suggest widget
+  // Editor text focus keeps Neovim <C-j>/<C-k> window navigation.
+  // =========================================================================
+  {
+    "key": "ctrl+j",
+    "command": "workbench.action.quickOpenSelectNext",
+    "when": "inQuickOpen"
+  },
+  {
+    "key": "ctrl+k",
+    "command": "workbench.action.quickOpenSelectPrevious",
+    "when": "inQuickOpen"
+  },
+  {
+    "key": "ctrl+j",
+    "command": "list.focusDown",
+    "when": "listFocus && !inputFocus && !editorTextFocus"
+  },
+  {
+    "key": "ctrl+k",
+    "command": "list.focusUp",
+    "when": "listFocus && !inputFocus && !editorTextFocus"
+  },
+  {
+    "key": "ctrl+j",
+    "command": "selectNextSuggestion",
+    "when": "suggestWidgetVisible && textInputFocus"
+  },
+  {
+    "key": "ctrl+k",
+    "command": "selectPrevSuggestion",
+    "when": "suggestWidgetVisible && textInputFocus"
+  },
+
+  // =========================================================================
+  // Ctrl+p = ParameterInfo (IdeaVim), not Quick Open
+  // Quick Open stays on <leader>ff via Neovim vscode.lua
+  // =========================================================================
+  {
+    "key": "ctrl+p",
+    "command": "-workbench.action.quickOpen"
+  },
+  {
+    "key": "ctrl+p",
+    "command": "editor.action.triggerParameterHints",
+    "when": "editorTextFocus"
+  },
+
+  // =========================================================================
+  // Alt+n / Alt+p tab navigation — passthrough to Neovim when in editor
+  // =========================================================================
+  {
+    "key": "alt+n",
+    "command": "vscode-neovim.send",
+    "when": "editorTextFocus && neovim.init && neovim.mode != insert",
+    "args": "<A-n>"
+  },
+  {
+    "key": "alt+p",
+    "command": "vscode-neovim.send",
+    "when": "editorTextFocus && neovim.init && neovim.mode != insert",
+    "args": "<A-p>"
+  },
+  {
+    "key": "alt+n",
+    "command": "workbench.action.nextEditor",
+    "when": "!editorTextFocus"
+  },
+  {
+    "key": "alt+p",
+    "command": "workbench.action.previousEditor",
+    "when": "!editorTextFocus"
+  },
+
+  // =========================================================================
+  // Ctrl+h/j/k/l window navigation — ensure passthrough in normal mode
+  // =========================================================================
+  {
+    "key": "ctrl+h",
+    "command": "vscode-neovim.send",
+    "when": "editorTextFocus && neovim.init && neovim.mode != insert",
+    "args": "<C-h>"
+  },
+  {
+    "key": "ctrl+l",
+    "command": "vscode-neovim.send",
+    "when": "editorTextFocus && neovim.init && neovim.mode != insert",
+    "args": "<C-l>"
+  },
+  {
+    "key": "ctrl+j",
+    "command": "vscode-neovim.send",
+    "when": "editorTextFocus && neovim.init && neovim.mode != insert && !suggestWidgetVisible && !inQuickOpen",
+    "args": "<C-j>"
+  },
+  {
+    "key": "ctrl+k",
+    "command": "vscode-neovim.send",
+    "when": "editorTextFocus && neovim.init && neovim.mode != insert && !suggestWidgetVisible && !inQuickOpen",
+    "args": "<C-k>"
+  },
+
+  // =========================================================================
+  // Ctrl+o / Ctrl+i jumplist (Back / Forward) — passthrough
+  // =========================================================================
+  {
+    "key": "ctrl+o",
+    "command": "vscode-neovim.send",
+    "when": "editorTextFocus && neovim.init && neovim.mode != insert",
+    "args": "<C-o>"
+  },
+  {
+    "key": "ctrl+i",
+    "command": "vscode-neovim.send",
+    "when": "editorTextFocus && neovim.init && neovim.mode != insert",
+    "args": "<C-i>"
+  },
+
+  // =========================================================================
+  // Escape clears search highlight via Neovim; also close widgets
+  // =========================================================================
+  {
+    "key": "escape",
+    "command": "vscode-neovim.send",
+    "when": "editorTextFocus && neovim.init && neovim.mode != insert && !suggestWidgetVisible && !findWidgetVisible && !inQuickOpen",
+    "args": "<Esc>"
+  }
+]
