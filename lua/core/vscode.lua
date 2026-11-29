@@ -65,7 +65,17 @@ end, opts)
 keymap("n", "<leader>x", action("workbench.action.toggleSidebarVisibility"), opts)
 keymap("n", "<leader>xf", action("workbench.files.action.showActiveFileInExplorer"), opts)
 
--- Folding
+-- Folding (must use VS Code ranges — Neovim folds are empty under vscode-neovim)
+keymap("n", "za", action("editor.toggleFold"), opts)
+keymap("n", "zA", action("editor.toggleFoldRecursively"), opts)
+keymap("n", "zc", action("editor.fold"), opts)
+keymap("n", "zC", action("editor.foldRecursively"), opts)
+keymap("n", "zo", action("editor.unfold"), opts)
+keymap("n", "zO", action("editor.unfoldRecursively"), opts)
+keymap("n", "zm", action("editor.foldAll"), opts)
+keymap("n", "zM", action("editor.foldAll"), opts)
+keymap("n", "zr", action("editor.unfoldAll"), opts)
+keymap("n", "zR", action("editor.unfoldAll"), opts)
 keymap("n", "<leader>zc", action("editor.foldAll"), opts)
 keymap("n", "<leader>zo", action("editor.unfoldAll"), opts)
 

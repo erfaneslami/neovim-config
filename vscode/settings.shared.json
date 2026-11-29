@@ -7,5 +7,9 @@
   "editor.lineNumbers": "relative",
   "editor.cursorSurroundingLines": 10,
   "editor.scrollBeyondLastLine": false,
-  "editor.cursorSurroundingLinesStyle": "all"
+  "editor.cursorSurroundingLinesStyle": "all",
+  "editor.folding": true,
+  "editor.foldingStrategy": "auto",
+  "editor.showFoldingControls": "mouseover",
+  "editor.foldingHighlight": true
 }
