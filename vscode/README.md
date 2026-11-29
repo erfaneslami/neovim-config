@@ -34,6 +34,8 @@ Shared IDE keybindings and settings that mirror the IdeaVim / Neovim leader maps
 - **Quick Open / lists / suggest widget:** Ctrl+j down, Ctrl+k up
 - **Editor (normal mode):** Ctrl+h/j/k/l navigate editor groups (Neovim)
 
+VS Code ships many **Ctrl+K chord** shortcuts (comment, fold, zen mode, …). Those are unbound in `keybindings.json` so a single Ctrl+K works instead of showing “Waiting for next key of chord…”.
+
 ## Updating
 
 Edit files in this repo, commit, push. On other machines: `git pull` then re-run `install-symlinks.sh` if needed. Settings keys only need re-merging when `settings.shared.json` changes.
